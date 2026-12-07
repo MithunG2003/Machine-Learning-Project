@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diabetes Prediction System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+
+            background: linear-gradient(
+                135deg,
+                #e0f2fe,
+                #ede9fe
+            );
+
+            background-size: 200% 200%;
+            transition: background 0.5s ease;
+            min-height: 100vh;
+        }
+
+        /* Background changes when hovering anywhere over the page */
+        body:hover {
+            background: linear-gradient(
+                135deg,
+                #c4b5fd,
+                #a5f3fc,
+                #fbcfe8
+            );
+
+            background-size: 200% 200%;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .button-group {
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        .output {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .output h2 {
+            margin-top: 0;
+            color: #334155;
+            font-size: 20px;
+        }
+
+        .output p {
+            font-size: 17px;
+            font-weight: bold;
+            color: #4338ca;
+            margin-bottom: 0;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Diabetes Prediction</h1>
+
+        <p class="subtitle">
+            Enter the patient's details to get a machine learning prediction.
+        </p>
+
+        <form action="/predict" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="num_preg">Number of Pregnancies</label>
+                    <input type="number" id="num_preg"
+                           name="num_preg" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="glucose_conc">Glucose Concentration</label>
+                    <input type="number" id="glucose_conc"
+                           name="glucose_conc" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="diastolic_bp">Diastolic Blood Pressure</label>
+                    <input type="number" id="diastolic_bp"
+                           name="diastolic_bp" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="insulin">Insulin Level</label>
+                    <input type="number" id="insulin"
+                           name="insulin" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bmi">Body Mass Index (BMI)</label>
+                    <input type="number" id="bmi"
+                           name="bmi" step="any" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="diab_pred">Diabetes Pedigree Function</label>
+                    <input type="number" id="diab_pred"
+                           name="diab_pred" step="any" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age"
+                           name="age" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="skin">Skin Thickness</label>
+                    <input type="number" id="skin"
+                           name="skin" min="0" required>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Predict</button>
+            </div>
+
+        </form>
+
+        <div class="output">
+
+            <h2>Prediction Output</h2>
+
+            {% if prediction_text %}
+                <p>{{ prediction_text }}</p>
+            {% else %}
+                <p>Submit the form to view the prediction.</p>
+            {% endif %}
+
+        </div>
+
+        <div class="footer">
+            Machine Learning Project | Diabetes Prediction System
+            <br>
+            This prediction is for educational purposes and is not a medical diagnosis.
+        </div>
+
+    </div>
+
+</body>
+</html>
